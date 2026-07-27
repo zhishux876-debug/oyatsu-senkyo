@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FDF4E2">
+<title>オヤツ総選挙 | 中高生のおかし・ドリンク・カップ麺ランキング</title>
+<meta name="description" content="4つの中から好きなジャンルを1タップ。みんなの票がそのままランキングになります。">
+<style>
+  html,body{margin:0;background:#EFEADD}
+  body{padding:16px 10px 32px}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+  #app{
+    /* ---- tokens ---- */
+    --ink:#191833;
+    --ink-soft:#5b5883;
+    --paper:#FDF4E2;
+    --card:#FFFDF6;
+    --pink:#FF2E63;
+    --yellow:#FFD400;
+    --soda:#00C3D6;
+    --melon:#7BD948;
+    --noodle:#E2562A;
+    --line:#191833;
+
+    --accent:var(--pink);
+
+    --gothic:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP","Meiryo",sans-serif;
+    --num:"Arial Black","Arial Bold",Impact,"Hiragino Kaku Gothic ProN",sans-serif;
+
+    position:relative;
+    max-width:760px;
+    margin:0 auto;
+    padding:18px 14px 40px;
+    color:var(--ink);
+    font-family:var(--gothic);
+    background:
+      radial-gradient(var(--paper) 1.2px, transparent 1.3px) 0 0/12px 12px,
+      var(--card);
+    border:3px solid var(--line);
+    border-radius:18px;
+    box-shadow:8px 8px 0 rgba(25,24,51,.14);
+    overflow:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+  #app *{box-sizing:border-box}
+  #app button{font-family:inherit;color:inherit;cursor:pointer}
+  #app :focus-visible{outline:3px solid var(--soda);outline-offset:2px}
+
+  /* ---- header ---- */
+  .hd{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .logo{font-family:var(--num);letter-spacing:-.03em;line-height:.86;font-size:clamp(30px,9vw,52px)}
+  .logo em{
+    font-style:normal;display:inline-block;background:var(--yellow);
+    padding:0 .12em;transform:rotate(-2.5deg);
+    box-shadow:3px 3px 0 var(--line);border:2.5px solid var(--line);
+  }
+  .tagline{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+  .stamp{
+    margin-left:auto;flex:0 0 auto;
+    border:2.5px dashed var(--pink);color:var(--pink);border-radius:50%;
+    width:86px;height:86px;display:grid;place-content:center;text-align:center;
+    transform:rotate(9deg);font-weight:800;font-size:11px;line-height:1.35;
+  }
+  .stamp b{display:block;font-family:var(--num);font-size:21px;letter-spacing:-.02em}
+
+  /* ---- controls ---- */
+  .bar{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+  .seg{display:flex;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+  .seg button{border:0;background:transparent;padding:9px 14px;font-weight:800;font-size:13px;white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:var(--line);color:var(--card)}
+  .seg.cat button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+  /* ---- duel ---- */
+  .stage{margin-top:16px}
+  .qline{font-family:var(--num);font-size:clamp(20px,5.6vw,30px);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .qline span{
+    font-family:var(--gothic);font-weight:800;font-size:11px;letter-spacing:.08em;
+    color:var(--ink-soft);border:2px solid currentColor;border-radius:999px;padding:3px 9px;
+  }
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  @media (min-width:600px){ .grid{grid-template-columns:repeat(4,1fr)} }
+
+  .pkg{
+    position:relative;width:100%;text-align:left;background:var(--card);
+    border:3px solid var(--line);border-radius:14px;padding:0 0 10px;
+    box-shadow:5px 5px 0 var(--line);
+    transition:transform .12s ease, box-shadow .12s ease;overflow:hidden;
+  }
+  .pkg:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+  .pkg:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+  .pkg .band{height:15px;background:var(--b,var(--yellow));border-bottom:3px solid var(--line);
+    background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 6px,transparent 6px 14px)}
+  .pkg .art{font-size:clamp(40px,11vw,54px);line-height:1;text-align:center;padding:14px 0 6px;
+    filter:drop-shadow(3px 4px 0 rgba(25,24,51,.18))}
+  .pkg .nm{font-weight:800;font-size:13.5px;text-align:center;padding:0 10px;letter-spacing:-.01em;line-height:1.35}
+  .pkg .mt{font-size:11px;font-weight:700;color:var(--ink-soft);text-align:center;margin-top:4px}
+  .pkg .kbd{position:absolute;top:22px;left:7px;display:none;
+    font-family:var(--num);font-size:11px;border:2px solid var(--line);border-radius:4px;
+    padding:0 4px;background:var(--card);color:var(--ink-soft)}
+  @media (hover:hover) and (min-width:600px){ .pkg .kbd{display:block} }
+  .pkg .code{margin:9px 12px 0;height:12px;
+    background-image:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 4px,var(--line) 4px 5px,transparent 5px 9px)}
+  .pkg.win{animation:pop .45s ease}
+  .pkg.lose{opacity:.28;transform:scale(.96)}
+  @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.06) rotate(-1.5deg)}100%{transform:scale(1)}}
+  .pkg .got{
+    position:absolute;inset:auto 8px 8px auto;background:var(--pink);color:#fff;
+    font-family:var(--num);font-size:15px;padding:3px 9px;border:2.5px solid var(--line);
+    transform:rotate(-7deg) scale(0);border-radius:6px;
+  }
+  .pkg.win .got{animation:stamp .4s .05s cubic-bezier(.2,1.7,.4,1) forwards}
+  @keyframes stamp{to{transform:rotate(-7deg) scale(1)}}
+
+  .skip{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ghost{background:transparent;border:2.5px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:800;font-size:12.5px}
+  .gauge{flex:1 1 140px;min-width:120px}
+  .gauge .t{height:12px;border:2.5px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
+  .gauge .f{height:100%;background:var(--accent);width:0;transition:width .4s cubic-bezier(.3,1.5,.5,1)}
+  .gauge p{font-size:11px;font-weight:800;color:var(--ink-soft);margin:5px 0 0}
+
+  /* ---- ranking ---- */
+  .kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .kpi div{border:2.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);box-shadow:3px 3px 0 var(--line)}
+  .kpi b{display:block;font-family:var(--num);font-size:22px;letter-spacing:-.02em}
+  .kpi span{font-size:10.5px;font-weight:800;color:var(--ink-soft)}
+
+  .rows{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .row{display:grid;grid-template-columns:38px 1fr;gap:9px;align-items:center}
+  .rk{font-family:var(--num);font-size:22px;text-align:right;letter-spacing:-.04em;color:var(--ink-soft)}
+  .row.top .rk{color:var(--pink);font-size:28px}
+  .lane{position:relative}
+  .lbl{display:flex;align-items:baseline;gap:7px;font-weight:800;font-size:13.5px;margin-bottom:3px;flex-wrap:wrap}
+  .lbl i{font-style:normal;font-size:11px;font-weight:800;color:var(--ink-soft)}
+  .lbl .mv{font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px;border:2px solid var(--line)}
+  .mv.up{background:var(--melon)}.mv.dn{background:#fff}
+  .track{height:26px;border:2.5px solid var(--line);border-radius:999px;background:var(--card);position:relative}
+  .fill{height:100%;width:0;border-radius:999px;background:var(--b,var(--yellow));
+    transition:width .9s cubic-bezier(.2,.9,.2,1);
+    background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.45) 0 7px,transparent 7px 16px)}
+  .chip{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:26px;
+    transition:left .9s cubic-bezier(.2,.9,.2,1);filter:drop-shadow(2px 3px 0 rgba(25,24,51,.2));pointer-events:none}
+  .crown{position:absolute;right:-6px;top:-16px;background:var(--pink);color:#fff;font-family:var(--num);
+    font-size:12px;padding:2px 7px;border:2.5px solid var(--line);border-radius:5px;transform:rotate(6deg)}
+
+  .panel{margin-top:18px;border:3px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center}
+  .panel b{display:block;font-family:var(--num);font-size:20px;margin-bottom:6px}
+  .panel p{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:0 0 12px;line-height:1.6}
+
+  .toast{
+    position:absolute;left:50%;bottom:18px;transform:translate(-50%,140%);
+    background:var(--line);color:var(--card);font-weight:800;font-size:13px;
+    padding:11px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--pink);
+    transition:transform .3s cubic-bezier(.2,1.6,.4,1);z-index:5;max-width:88%;text-align:center;
+  }
+  .toast.on{transform:translate(-50%,0)}
+  canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+  .foot{margin-top:22px;font-size:11px;font-weight:700;color:var(--ink-soft);line-height:1.7;
+    border-top:2.5px dashed var(--line);padding-top:12px}
+  .foot button{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;color:var(--pink)}
+  .mode{display:inline-block;border:2px solid currentColor;border-radius:4px;padding:0 5px;margin-right:6px;font-size:10px}
+  .clock{
+    display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap;
+    border:2.5px solid var(--line);border-radius:10px;padding:8px 12px;
+    background:var(--card);box-shadow:3px 3px 0 var(--line);
+  }
+  .clock .dot{width:11px;height:11px;border-radius:50%;background:var(--ink-soft);
+    border:2px solid var(--line);flex:0 0 auto}
+  .clock b{font-size:12.5px;font-weight:800}
+  .clock .t{margin-left:auto;font-family:var(--num);font-size:19px;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums}
+  .clock .prog{width:100%;height:8px;border:2px solid var(--line);border-radius:999px;
+    background:var(--card);overflow:hidden}
+  .clock .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width 1s linear}
+  .clock .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* 残り24時間以上：時計にせず日付ラベルとして置く */
+  .clock.tier-label .t, .clock.tier-label .prog{display:none}
+  .clock.tier-label .note{width:auto;margin-left:auto;color:inherit;font-size:12px}
+
+  /* 残り1時間未満：ここが最大の見せ場 */
+  .clock.tier-big{flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px 13px}
+  .clock.tier-big .dot{position:absolute}
+  .clock.tier-big b{padding-left:20px;font-size:13px}
+  .clock.tier-big .t{margin:0;width:100%;text-align:center;line-height:.92;
+    font-size:clamp(46px,15vw,82px)}
+  .clock.tier-big .note{text-align:center}
+  .clock.urgent .prog i{background:#fff}
+  .clock.urgent.tier-big .t{animation:beat 1s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .clock .note{width:100%;font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .clock.open .dot{background:var(--pink);animation:blip 1.6s infinite}
+  .clock.wait .dot{background:var(--yellow)}
+  .clock.end{background:var(--line);color:var(--card);border-color:var(--line)}
+  .clock.end .dot{background:var(--card)}
+  .clock.end .note{color:rgba(255,253,246,.7)}
+  .clock.urgent{background:var(--pink);color:#fff}
+  .clock.urgent .dot{background:#fff;animation:blip .7s infinite}
+  .clock.urgent .note{color:rgba(255,255,255,.85)}
+  @keyframes blip{0%,100%{opacity:1}50%{opacity:.2}}
+
+  [hidden]{display:none !important}
+  @media (prefers-reduced-motion:reduce){ #app *{transition-duration:.01ms !important;animation-duration:.01ms !important} }
+</style>
+
+<div class="hd">
+  <div>
+    <div class="logo">オヤツ<em>総選挙</em></div>
+    <p class="tagline">4つの中から、好きなものを1タップ。<br>あなたの1票がそのままランキングを動かします。</p>
+  </div>
+  <div class="stamp">みんなの<b id="grandTotal">0</b>票</div>
+</div>
+
+<div class="bar">
+  <div class="seg cat" role="group" aria-label="部門">
+    <button id="tabSnack" aria-pressed="true">🍪 おかし</button>
+    <button id="tabDrink" aria-pressed="false">🥤 ドリンク</button>
+    <button id="tabNoodle" aria-pressed="false">🍜 カップ麺</button>
+  </div>
+  <div class="seg" role="group" aria-label="画面">
+    <button id="tabVote" aria-pressed="true">投票する</button>
+    <button id="tabRank" aria-pressed="false">ランキング</button>
+  </div>
+</div>
+
+<div class="clock" id="clock" hidden>
+  <span class="dot"></span>
+  <b id="clockLabel">受付時間を確認中</b>
+  <!-- 毎秒動く数字は読み上げ対象から外す。節目だけ #clockSr で通知する -->
+  <span class="t" id="clockTime" aria-hidden="true"></span>
+  <div class="prog" id="clockProg" hidden><i id="clockProgFill"></i></div>
+  <span class="note" id="clockNote" hidden></span>
+  <span class="sr" id="clockSr" role="status" aria-live="polite"></span>
+</div>
+
+<!-- ============ 投票 ============ -->
+<section id="viewVote" class="stage">
+  <div id="duelWrap">
+    <div class="qline">いちばん好きなのは？<span id="duelNo">1問目</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="skip">
+      <button class="ghost" id="btnSkip">どれも微妙 → 次へ</button>
+      <div class="gauge">
+        <div class="t"><div class="f" id="gaugeFill"></div></div>
+        <p id="gaugeTxt">あと5問こたえると開票アニメが走ります</p>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="notReady" hidden>
+    <b>この部門は準備中</b>
+    <p>ラインナップが入り次第、投票できるようになります。</p>
+    <button class="ghost" id="btnBackSnack">おかし部門にもどる</button>
+  </div>
+  <div class="panel" id="closedPanel" hidden>
+    <b id="closedTitle">いまは受付時間外</b>
+    <p id="closedText">受付時間になると投票できます。結果はいつでも見られます。</p>
+    <button class="ghost" id="btnSeeRank">結果を見る</button>
+  </div>
+</section>
+
+<!-- ============ ランキング ============ -->
+<section id="viewRank" hidden>
+  <div class="kpi">
+    <div><b id="kTotal">0</b><span>この部門の総投票数</span></div>
+    <div><b id="kMine">0</b><span>あなたが入れた票</span></div>
+    <div><b id="kOshi">—</b><span>あなたの推しの全体順位</span></div>
+  </div>
+  <div class="rows" id="rows"></div>
+  <div class="panel" id="rankEmpty" hidden>
+    <b>まだ0票です</b>
+    <p>最初の1票が、そのまま暫定1位になります。</p>
+    <button class="ghost" id="btnGoVote">投票をはじめる</button>
+  </div>
+</section>
+
+<p class="foot">
+  <span class="mode" id="modeBadge">接続中…</span>
+  票は参加者全員で共有されます（誰が入れたかは記録しません）。<br>
+  <button id="btnReset">自分の投票記録だけをリセット</button>
+</p>
+
+<div class="toast" id="toast"></div>
+<canvas class="fx" id="fx"></canvas>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const APP = $('#app');
+
+  /* ============================================================
+     ラインナップ
+     ジャンル単位。ここに1行足すだけで部門に商品が増えます。
+     idを追加・変更したら netlify/functions/tally.mjs の ITEM_IDS も同じIDに揃えてください。
+     ============================================================ */
+  const ITEMS = {
+    snack:[
+      {id:'s_snack',  n:'スナック菓子（塩系）',   e:'🥔', b:'#FFD400'},
+      {id:'s_choco',  n:'チョコレート菓子',       e:'🍫', b:'#8B5A2B'},
+      {id:'s_gummy',  n:'グミ・キャンディ',       e:'🍬', b:'#FF2E63'},
+      {id:'s_cookie', n:'クッキー・ビスケット',   e:'🍪', b:'#E8A33D'},
+      {id:'s_senbei', n:'せんべい・あられ',       e:'🍘', b:'#C98B4B'},
+      {id:'s_ice',    n:'アイス・氷菓',           e:'🍦', b:'#8FE3F0'},
+      {id:'s_cake',   n:'ケーキ・洋生菓子',       e:'🍰', b:'#FF7AA8'},
+      {id:'s_pudding',n:'プリン・ゼリー',         e:'🍮', b:'#FFC94D'},
+      {id:'s_wagashi',n:'和菓子（だんご・まんじゅう）', e:'🍡', b:'#F7A8C4'},
+      {id:'s_bread',  n:'菓子パン・ドーナツ',     e:'🍩', b:'#E9B872'}
+    ],
+    drink:[
+      {id:'d_soda',   n:'炭酸ジュース',           e:'🥤', b:'#7BD948'},
+      {id:'d_tea',    n:'お茶（緑茶・麦茶）',     e:'🍵', b:'#93C572'},
+      {id:'d_coffee', n:'コーヒー・カフェラテ',   e:'☕️', b:'#B98455'},
+      {id:'d_milktea',n:'ミルクティー・タピオカ', e:'🧋', b:'#C39A6B'},
+      {id:'d_juice',  n:'フルーツジュース',       e:'🍊', b:'#FF9E2C'},
+      {id:'d_lactic', n:'乳酸菌・ヨーグルト飲料', e:'🥛', b:'#F3F0E4'},
+      {id:'d_energy', n:'エナジードリンク',       e:'⚡️', b:'#00C3D6'},
+      {id:'d_sports', n:'スポーツドリンク',       e:'💧', b:'#8FE3F0'},
+      {id:'d_water',  n:'水・炭酸水',             e:'💦', b:'#CFE8F5'},
+      {id:'d_cocoa',  n:'ココア・甘いホット',     e:'🫖', b:'#A9714B'}
+    ],
+    // ---- カップ麺部門 ----
+    noodle:[
+      {id:'n_yakisoba', n:'焼きそば',           e:'🍝', b:'#C2622F'},
+      {id:'n_shoyu',    n:'醤油ラーメン',       e:'🍜', b:'#A9691F'},
+      {id:'n_miso',     n:'味噌ラーメン',       e:'🍲', b:'#C98A2E'},
+      {id:'n_tonkotsu', n:'博多豚骨ラーメン',   e:'🍥', b:'#F0E4D2'},
+      {id:'n_shio',     n:'塩ラーメン',         e:'🧂', b:'#D9E8F2'},
+      {id:'n_udon',     n:'うどん',             e:'🥣', b:'#EDE3CE'},
+      {id:'n_soba',     n:'そば',               e:'🥢', b:'#8A7A5C'},
+      {id:'n_spicy',    n:'辛いラーメン',       e:'🌶️', b:'#E23A2E'},
+      {id:'n_curry',    n:'カレー南蛮うどん',   e:'🍛', b:'#E9962A'}
+    ]
+  };
+  const CAT_LABEL = {snack:'おかし', drink:'ドリンク', noodle:'カップ麺'};
+  const ALL = {};
+  Object.keys(ITEMS).forEach(k=>ITEMS[k].forEach(it=>{it.cat=k;ALL[it.id]=it;}));
+
+  /* ============================================================
+     集計の入口
+     本番: Netlify Function /api/tally（Upstash Redis）
+     APIに届かない環境ではローカル集計に自動で切り替わり、UIはそのまま動きます。
+     ============================================================ */
+  const API = '/api/tally';
+  const LKEY = 'oyatsu:tally:v2', MKEY = 'oyatsu:me:v1';
+  let mode = 'api';                 // 'api' | 'local'
+  const memo = {};
+  const hasLocalStore = !!(window.storage && window.storage.get);
+
+  /* 受付時間。判定の正はサーバで、端末の時計はサーバ時刻との差分で補正する。
+     ?state=open|before|closed|ended を付けると、締切前後の見た目だけ確認できる。 */
+  const QS = new URLSearchParams(location.search);
+  const PREVIEW = QS.get('state');
+  /* 'auto'（残り時間に応じて段階表示）/ 'big'（常に巨大）/ 'compact'（常に中サイズ） */
+  const CLOCK_STYLE = QS.get('clock') || 'auto';
+  let sched = {phase:'open', open:true, opensAt:null, closesAt:null};
+  let skew = 0;
+  const nowMs = () => Date.now() + skew;
+
+  function setSchedule(s){
+    if(PREVIEW){
+      const t = Date.now();
+      sched = PREVIEW==='open'   ? {phase:'open',  open:true,  opensAt:null, closesAt:new Date(t+95000).toISOString(), startedAt:new Date(t-600000).toISOString()}
+            : PREVIEW==='before' ? {phase:'before',open:false, opensAt:new Date(t+3600000).toISOString(), closesAt:null}
+            : PREVIEW==='closed' ? {phase:'closed',open:false, opensAt:new Date(t+7200000).toISOString(), closesAt:null}
+            :                      {phase:'ended', open:false, opensAt:null, closesAt:new Date(t-60000).toISOString()};
+    } else {
+      sched = s || {phase:'open', open:true, opensAt:null, closesAt:null};
+    }
+    applyPhase(); tickClock();
+  }
+
+  async function localGet(k, shared){
+    if(!hasLocalStore) return memo[k+shared] || null;
+    try{ return await window.storage.get(k, shared); }catch(e){ return null; }
+  }
+  async function localSet(k, v, shared){
+    if(!hasLocalStore){ memo[k+shared]={key:k,value:v}; return true; }
+    try{ return await window.storage.set(k, v, shared); }catch(e){ return null; }
+  }
+
+  async function fetchTally(){
+    if(mode==='api'){
+      try{
+        const r = await fetch(API, {headers:{accept:'application/json'}});
+        if(!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        if(d.now) skew = Date.parse(d.now) - Date.now();
+        setSchedule(d.schedule);
+        badge('LIVE');
+        return d.tally || {};
+      }catch(e){
+        mode='local'; badge('ローカル集計'); setSchedule(null);
+      }
+    }
+    const raw = await localGet(LKEY, true);
+    if(raw){ try{ return JSON.parse(raw.value)||{}; }catch(e){} }
+    return {};
+  }
+
+  /** 'ok' | 'closed' | 'rate' */
+  async function sendVote(win, pool){
+    if(mode==='api'){
+      try{
+        const r = await fetch(API, {
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body: JSON.stringify({win, pool})
+        });
+        if(r.status===403){
+          const d = await r.json().catch(()=>({}));
+          setSchedule(d.schedule);
+          return 'closed';
+        }
+        if(r.status===429){ toast('投票が速すぎます。少し待ってね'); return 'rate'; }
+        if(!r.ok) throw new Error(r.status);
+        return 'ok';
+      }catch(e){
+        mode='local'; badge('ローカル集計');
+      }
+    }
+    queueLocal(win, pool);
+    return 'ok';
+  }
+
+  /* ローカル集計モードの差分書き込み（0.9秒まとめて read-modify-write） */
+  let pending = {}, flushTimer = null;
+  function queueLocal(win, pool){
+    pool.forEach(id=>{
+      pending[id] = pending[id] || {v:0,m:0};
+      pending[id].m++;
+      if(id===win) pending[id].v++;
+    });
+    clearTimeout(flushTimer); flushTimer = setTimeout(flushLocal, 900);
+  }
+  async function flushLocal(){
+    const delta = pending; pending = {};
+    if(!Object.keys(delta).length) return;
+    const raw = await localGet(LKEY, true);
+    let base = {};
+    if(raw){ try{ base = JSON.parse(raw.value)||{}; }catch(e){} }
+    for(const id in delta){
+      base[id] = base[id] || {v:0,m:0};
+      base[id].v += delta[id].v; base[id].m += delta[id].m;
+    }
+    const ok = await localSet(LKEY, JSON.stringify(base), true);
+    if(ok){ tally = base; paint(); }
+  }
+
+  /* ---------------- state ---------------- */
+  let tally = {};
+  let me = {c:{}, t:0};
+  let cat='snack', view='vote';
+  let duel=null, round=0, sessionVotes=0, locked=false;
+  let lastOrder={snack:[],drink:[],noodle:[]}, revealed={snack:false,drink:false,noodle:false};
+  const GOAL = 5;        // この回数を投票するたびに開票アニメへ
+  const CHOICES = 4;     // 1問あたりの選択肢の数（2〜6。サーバ側の上限も6）
+  const st = id => tally[id] || {v:0,m:0};
+
+  /* ---------------- boot ---------------- */
+  (async function boot(){
+    const m = await localGet(MKEY, false);
+    if(m){ try{ me = JSON.parse(m.value)||me; }catch(e){} }
+    if(!me.c) me = {c:{},t:0};
+    tally = await fetchTally();
+    Object.keys(ITEMS).forEach(c=> lastOrder[c]=order(c));
+    nextDuel(); paint();
+    setInterval(()=>{
+      if(document.visibilityState!=='visible') return;
+      if(locked) return;
+      fetchTally().then(t=>{ tally=t; paint(); if(view==='vote') renderDuel(); });
+    }, 15000);
+  })();
+
+  function saveMe(){ localSet(MKEY, JSON.stringify(me), false); }
+
+  /* ---------------- duel ---------------- */
+  function ready(){ return (ITEMS[cat]||[]).length >= 2; }
+
+  /** 投票画面の3状態（対戦 / 部門準備中 / 受付時間外）の出し分け */
+  function panels(){
+    const votable = sched.open && ready();
+    $('#duelWrap').hidden  = !votable;
+    $('#notReady').hidden  = !(sched.open && !ready());
+    $('#closedPanel').hidden = sched.open;
+    $('#tabVote').hidden = !sched.open;
+    if(!sched.open && view==='vote') go('rank');
+  }
+
+  function applyPhase(){
+    const ended = sched.phase==='ended';
+    $('#closedTitle').textContent = ended ? '投票は終了しました'
+      : sched.phase==='before' ? 'まだ投票開始前です' : 'いまは受付時間外';
+    $('#closedText').textContent = ended
+      ? 'ここからは結果だけ見られます。'
+      : sched.opensAt
+        ? stamp(sched.opensAt)+'から投票できます。結果はいつでも見られます。'
+        : '受付時間になると投票できます。';
+    panels();
+  }
+
+  function nextDuel(){
+    panels();
+    if(!ready() || !sched.open){ duel=null; return; }
+    const n = Math.min(CHOICES, ITEMS[cat].length);
+    // 選択肢に出た回数が少ない品を優先して母集団を作り、そこから抽選する。
+    // これで全品の登場回数が揃い、少ない投票数でも順位が偏りにくい。
+    const pool = ITEMS[cat].slice()
+      .sort((a,b)=> (st(a.id).m - st(b.id).m) || (Math.random()-.5))
+      .slice(0, Math.min(n+3, ITEMS[cat].length));
+    const pick = [];
+    while(pick.length < n && pool.length){
+      pick.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+    }
+    duel = shuffle(pick);   // 位置バイアス対策：並び順は毎回ランダム
+    round++;
+    renderDuel();
+  }
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function renderDuel(){
+    if(!duel) return;
+    const box = $('#grid');
+    box.innerHTML = '';
+    duel.forEach((it, idx)=>{
+      const s = st(it.id);
+      const el = document.createElement('button');
+      el.className = 'pkg';
+      el.style.setProperty('--b', it.b);
+      el.setAttribute('aria-label', it.n+'に投票する');
+      el.innerHTML =
+        '<div class="band"></div>'+
+        '<span class="kbd">'+(idx+1)+'</span>'+
+        '<div class="art">'+it.e+'</div>'+
+        '<div class="nm">'+it.n+'</div>'+
+        '<div class="mt">これまで '+s.v+'票</div>'+
+        '<div class="code"></div><div class="got">+1</div>';
+      el.addEventListener('click', ()=>vote(idx));
+      box.appendChild(el);
+    });
+    $('#duelNo').textContent = round+'問目';
+    locked=false;
+  }
+
+  async function vote(winIdx){
+    if(locked || !duel || !duel[winIdx] || !sched.open) return;
+    locked=true;
+    const win = duel[winIdx];
+    const poolIds = duel.map(it=>it.id);
+    const cards = [...$('#grid').children];
+    cards.forEach((el,i)=> el.classList.add(i===winIdx ? 'win' : 'lose'));
+
+    // 楽観更新：通信の完了を待たずに画面へ反映
+    // v=得票、m=選択肢に出た回数（選択率の分母）
+    poolIds.forEach(id=>{ tally[id] = {v:st(id).v + (id===win.id?1:0), m:st(id).m+1}; });
+    me.c[win.id] = (me.c[win.id]||0)+1; me.t++; saveMe();
+    sessionVotes++;
+    gauge();
+    const r = cards[winIdx].getBoundingClientRect(), a = APP.getBoundingClientRect();
+    burst((r.left + r.width/2 - a.left) / a.width, 14);
+    toast(win.n+'に1票 → いま暫定'+(order(cat).indexOf(win.id)+1)+'位');
+
+    const res = await sendVote(win.id, poolIds);
+
+    if(res==='closed'){
+      // 締切と同時に押された1票。サーバが受け取っていないので画面も戻す
+      poolIds.forEach(id=>{ tally[id] = {v:st(id).v - (id===win.id?1:0), m:st(id).m-1}; });
+      me.c[win.id] = Math.max(0,(me.c[win.id]||0)-1); me.t=Math.max(0,me.t-1); saveMe();
+      sessionVotes = Math.max(0, sessionVotes-1);
+      locked=false;
+      toast('締切になりました。最終結果です');
+      revealed[cat]=false; go('rank'); paint(); burst(.5, 70);
+      return;
+    }
+
+    setTimeout(()=>{
+      if(sessionVotes>0 && sessionVotes%GOAL===0){ revealed[cat]=false; go('rank'); }
+      else nextDuel();
+      paint();
+    }, 620);
+  }
+
+  function gauge(){
+    const r = (sessionVotes%GOAL)/GOAL || (sessionVotes? 1:0);
+    $('#gaugeFill').style.width = (r*100)+'%';
+    const left = GOAL - (sessionVotes%GOAL);
+    $('#gaugeTxt').textContent = (sessionVotes && sessionVotes%GOAL===0)
+      ? '開票中！' : 'あと'+left+'問こたえると開票アニメが走ります';
+  }
+
+  /* ---------------- ranking ---------------- */
+  function order(c){
+    return (ITEMS[c]||[]).slice().sort((x,y)=>{
+      const a=st(x.id), b=st(y.id);
+      if(b.v!==a.v) return b.v-a.v;
+      const ra = a.m? a.v/a.m:0, rb = b.m? b.v/b.m:0;
+      if(rb!==ra) return rb-ra;
+      return x.n.localeCompare(y.n,'ja');
+    }).map(it=>it.id);
+  }
+
+  function paint(){
+    let grand=0; for(const id in tally){ if(ALL[id]) grand += tally[id].v; }
+    $('#grandTotal').textContent = grand;
+    if(view==='rank') renderRank();
+    gauge();
+  }
+
+  function renderRank(){
+    const ord = order(cat);
+    const prev = lastOrder[cat] || [];
+    const total = ord.reduce((s,id)=>s+st(id).v,0);
+    const mine = (ITEMS[cat]||[]).reduce((s,it)=>s+(me.c[it.id]||0),0);
+    $('#kTotal').textContent = total;
+    $('#kMine').textContent  = mine;
+
+    let oshi=null, best=0;
+    (ITEMS[cat]||[]).forEach(it=>{ const n=me.c[it.id]||0; if(n>best){best=n;oshi=it;} });
+    $('#kOshi').textContent = oshi ? (ord.indexOf(oshi.id)+1)+'位' : '—';
+
+    const box = $('#rows'); box.innerHTML='';
+    const emptyPanel = $('#rankEmpty');
+    emptyPanel.hidden = total>0;
+    if(total===0){
+      emptyPanel.querySelector('b').textContent = ready()? 'まだ0票です' : CAT_LABEL[cat]+'部門は準備中';
+      emptyPanel.querySelector('p').textContent = ready()
+        ? '最初の1票が、そのまま暫定1位になります。'
+        : 'ラインナップが入り次第、ここに結果が出ます。';
+      return;
+    }
+
+    const max = Math.max(1, st(ord[0]).v);
+    ord.forEach((id,i)=>{
+      const it=ALL[id], s=st(id);
+      const pct = Math.round(s.v/max*100);
+      const rate = s.m? Math.round(s.v/s.m*100):0;
+      const wasIdx = prev.indexOf(id);
+      const diff = wasIdx>=0 ? wasIdx-i : 0;
+      const mv = diff>0 ? '<span class="mv up">▲'+diff+'</span>'
+               : diff<0 ? '<span class="mv dn">▼'+(-diff)+'</span>' : '';
+      const row = document.createElement('div');
+      row.className = 'row'+(i===0?' top':'');
+      row.innerHTML =
+        '<div class="rk">'+(i+1)+'</div>'+
+        '<div class="lane">'+
+          '<div class="lbl">'+it.n+' <i>'+s.v+'票 · 選択率'+rate+'%</i>'+mv+'</div>'+
+          '<div class="track">'+
+            '<div class="fill" style="--b:'+it.b+'"></div>'+
+            '<span class="chip">'+it.e+'</span>'+
+            (i===0?'<span class="crown">1位</span>':'')+
+          '</div>'+
+        '</div>';
+      box.appendChild(row);
+      const fill = row.querySelector('.fill'), chip = row.querySelector('.chip');
+      chip.style.left='0%';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        fill.style.transitionDelay = (i*55)+'ms';
+        chip.style.transitionDelay = (i*55)+'ms';
+        fill.style.width = pct+'%';
+        chip.style.left = pct+'%';
+      }));
+    });
+
+    if(!revealed[cat] && total>0){ revealed[cat]=true; setTimeout(()=>burst(.5, 60), 500); }
+    lastOrder[cat]=ord;
+  }
+
+  /* ---------------- views ---------------- */
+  function go(v){
+    if(v==='vote' && !sched.open) v='rank';
+    view=v;
+    $('#viewVote').hidden = v!=='vote';
+    $('#viewRank').hidden = v!=='rank';
+    $('#tabVote').setAttribute('aria-pressed', v==='vote');
+    $('#tabRank').setAttribute('aria-pressed', v==='rank');
+    if(v==='rank') renderRank();
+  }
+  function setCat(c){
+    cat=c;
+    APP.style.setProperty('--accent', c==='snack'?'var(--pink)':c==='drink'?'var(--soda)':'var(--noodle)');
+    $('#tabSnack').setAttribute('aria-pressed', c==='snack');
+    $('#tabDrink').setAttribute('aria-pressed', c==='drink');
+    $('#tabNoodle').setAttribute('aria-pressed', c==='noodle');
+    round=0; nextDuel();
+    if(view==='rank') renderRank(); else paint();
+  }
+
+  /* ---------------- fx ---------------- */
+  function badge(t){ $('#modeBadge').textContent = t; }
+
+  /* ---------------- 受付時間の表示 ---------------- */
+  const JP = {timeZone:'Asia/Tokyo'};
+  function stamp(iso){
+    const d = new Date(iso);
+    const today = new Date(nowMs()).toLocaleDateString('ja-JP', JP);
+    const time = d.toLocaleTimeString('ja-JP', {...JP, hour:'2-digit', minute:'2-digit'});
+    if(d.toLocaleDateString('ja-JP', JP) === today) return '本日 '+time;
+    const date = d.toLocaleDateString('ja-JP', {...JP, month:'numeric', day:'numeric', weekday:'short'});
+    return date+' '+time;
+  }
+  function fmt(ms){
+    const s = Math.max(0, Math.floor(ms/1000));
+    const h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = s%60;
+    const pad = n => String(n).padStart(2,'0');
+    return h ? h+':'+pad(m)+':'+pad(sec) : pad(m)+':'+pad(sec);
+  }
+
+  let boundaryBusy = false;
+  /* 残り時間の見せ方は3段階。数字の大きさを緊急度に比例させ、
+     最後の1分に一番強い表示を残しておく。
+       tier-label … 残り24時間以上。時計にせず「9/5(土) 17:00まで」の日付ラベル
+       tier-bar   … 残り1〜24時間。中サイズの数字＋経過バー
+       tier-big   … 残り1時間未満。巨大表示。60秒を切ると色反転して脈動
+     CLOCK_STYLE を 'big' にすると受付中は常に巨大表示、'compact' なら常に中サイズ。 */
+  function tierOf(left){
+    if(CLOCK_STYLE==='big') return sched.open ? 'big' : 'bar';
+    if(CLOCK_STYLE==='compact') return (sched.open && left<=60000) ? 'big' : 'bar';
+    if(!sched.open) return left > 6*3600000 ? 'label' : 'bar';   // 開始待ちは大きくしない
+    if(left > 24*3600000) return 'label';
+    if(left > 3600000) return 'bar';
+    return 'big';
+  }
+
+  /** 節目だけスクリーンリーダーに通知する（毎秒読み上げると操作不能になる） */
+  const MARKS = [1800, 600, 300, 60, 30, 10];
+  let lastMark = null;
+  function announce(sec){
+    const hit = MARKS.find(m => sec <= m && sec > m-2);
+    if(hit && hit!==lastMark){
+      lastMark = hit;
+      $('#clockSr').textContent = hit>=60
+        ? '投票締切まであと'+(hit/60)+'分です'
+        : '投票締切まであと'+hit+'秒です';
+    }
+  }
+
+  function tickClock(){
+    const c = $('#clock'), label = $('#clockLabel'), time = $('#clockTime'),
+          note = $('#clockNote'), prog = $('#clockProg');
+    // 期間の指定がまったくない運用では時計そのものを出さない
+    if(sched.open && !sched.closesAt){ c.hidden = true; return; }
+    c.hidden = false;
+
+    if(sched.phase==='ended'){
+      c.className = 'clock end tier-bar';
+      label.textContent = '投票終了 ─ 最終結果';
+      time.textContent = ''; prog.hidden = true;
+      note.hidden = !sched.closesAt;
+      if(sched.closesAt) note.textContent = stamp(sched.closesAt)+'に締め切りました';
+      return;
+    }
+
+    const target = sched.open ? sched.closesAt : sched.opensAt;
+    label.textContent = sched.open ? '投票受付中'
+      : (sched.phase==='before' ? '投票開始まで' : '本日の投票は終了');
+    if(!target){
+      c.className = 'clock ' + (sched.open?'open':'wait') + ' tier-bar';
+      time.textContent=''; note.hidden=true; prog.hidden=true; return;
+    }
+
+    const endMs = Date.parse(target);
+    const left = endMs - nowMs();
+    if(left <= 0){ onBoundary(); return; }
+
+    const tier = tierOf(left);
+    const urgent = sched.open && left <= 60000;
+    c.className = 'clock ' + (sched.open?'open':'wait') + ' tier-' + tier + (urgent?' urgent':'');
+
+    time.textContent = fmt(left);
+    note.hidden = false;
+    note.textContent = tier==='label'
+      ? (sched.open ? stamp(target)+'まで受付' : stamp(target)+'から受付')
+      : (sched.open ? stamp(target)+'に締切'   : stamp(target)+'から受付');
+
+    // 受付枠のうち、どれだけ使ったかを見せるバー。数字を読まなくても残量がわかる
+    const startMs = sched.startedAt ? Date.parse(sched.startedAt) : null;
+    if(sched.open && startMs && endMs > startMs && tier!=='label'){
+      prog.hidden = false;
+      const used = Math.min(1, Math.max(0, (nowMs()-startMs)/(endMs-startMs)));
+      $('#clockProgFill').style.width = (used*100)+'%';
+    } else prog.hidden = true;
+
+    if(sched.open) announce(Math.floor(left/1000));
+  }
+
+  /** 締切・開始をまたいだ瞬間。サーバに聞き直してから画面を切り替える */
+  async function onBoundary(){
+    if(boundaryBusy) return;
+    boundaryBusy = true;
+    const wasOpen = sched.open;
+    try{
+      tally = await fetchTally();
+      paint();
+      if(wasOpen && !sched.open){
+        revealed[cat]=false; go('rank');
+        toast('投票締切！最終結果です'); burst(.5, 90);
+      } else if(!wasOpen && sched.open){
+        toast('投票の受付がはじまりました'); nextDuel();
+      }
+    } finally {
+      setTimeout(()=>{ boundaryBusy=false; }, 3000);
+    }
+  }
+  setInterval(tickClock, 1000);
+  let toastTimer=null;
+  function toast(msg){
+    const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'), 2200);
+  }
+  const cv=$('#fx'), ctx=cv.getContext('2d');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let parts=[], raf=null;
+  function fit(){ cv.width=APP.clientWidth; cv.height=APP.clientHeight; }
+  window.addEventListener('resize', fit); fit();
+  const COLORS=['#FF2E63','#FFD400','#00C3D6','#7BD948','#191833'];
+  function burst(xr, n){
+    if(reduce) return;
+    fit();
+    for(let i=0;i<n;i++) parts.push({
+      x:cv.width*xr, y:cv.height*0.42,
+      vx:(Math.random()-.5)*9, vy:-Math.random()*11-3,
+      s:4+Math.random()*7, r:Math.random()*6, vr:(Math.random()-.5)*.35,
+      c:COLORS[(Math.random()*COLORS.length)|0], life:1
+    });
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts = parts.filter(p=>p.life>0);
+    parts.forEach(p=>{
+      p.vy+=.42; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=.011;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.c;
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); ctx.restore();
+    });
+    if(parts.length) raf=requestAnimationFrame(tick);
+    else { raf=null; ctx.clearRect(0,0,cv.width,cv.height); }
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('keydown', e=>{
+    if(view!=='vote' || !duel) return;
+    const n = Number(e.key);
+    if(n>=1 && n<=duel.length) vote(n-1);
+  });
+  $('#btnSkip').addEventListener('click', ()=>{ if(!locked) nextDuel(); });
+  $('#tabVote').addEventListener('click', ()=>go('vote'));
+  $('#tabRank').addEventListener('click', ()=>{ revealed[cat]=false; go('rank'); });
+  $('#tabSnack').addEventListener('click', ()=>setCat('snack'));
+  $('#tabDrink').addEventListener('click', ()=>setCat('drink'));
+  $('#tabNoodle').addEventListener('click', ()=>setCat('noodle'));
+  $('#btnBackSnack').addEventListener('click', ()=>setCat('snack'));
+  $('#btnSeeRank').addEventListener('click', ()=>{ revealed[cat]=false; go('rank'); });
+  $('#btnGoVote').addEventListener('click', ()=>go('vote'));
+  $('#btnReset').addEventListener('click', ()=>{
+    me={c:{},t:0}; sessionVotes=0; saveMe(); toast('自分の記録をリセットしました'); paint();
+  });
+
+})();
+</script>
+</body>
+</html>

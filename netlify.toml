@@ -1,0 +1,13 @@
+[build]
+  # ビルドコマンドなし。public/ をそのまま配信する
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 集計APIはキャッシュさせない
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"

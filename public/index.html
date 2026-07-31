@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FDF4E2">
-<title>オヤツ総選挙 | 中高生のおかし・ドリンク・カップ麺ランキング</title>
-<meta name="description" content="4つの中から好きなジャンルを1タップ。みんなの票がそのままランキングになります。">
+<title>オヤツ総選挙 | 中高生のおかし・ドリンク・カップ麺・アイスランキング</title>
+<meta name="description" content="2つのうち好きなほうを1タップ。勝ち抜き戦であなたの1位を決めると、その結果がランキングになります。">
 <style>
   html,body{margin:0;background:#EFEADD}
   body{padding:16px 10px 32px}
@@ -205,26 +205,83 @@
 
   [hidden]{display:none !important}
   @media (prefers-reduced-motion:reduce){ #app *{transition-duration:.01ms !important;animation-duration:.01ms !important} }
+
+  /* ---- home（部門えらび） ---- */
+  .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .catCard{
+    position:relative;width:100%;text-align:left;background:var(--card);
+    border:3px solid var(--line);border-radius:16px;padding:0 0 11px;
+    box-shadow:6px 6px 0 var(--line);overflow:hidden;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .catCard:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--line)}
+  .catCard:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+  .catCard .band{height:17px;background:var(--b,var(--yellow));border-bottom:3px solid var(--line);
+    background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 6px,transparent 6px 14px)}
+  .catCard .art{font-size:clamp(38px,12vw,52px);line-height:1;text-align:center;padding:15px 0 10px;
+    filter:drop-shadow(3px 4px 0 rgba(25,24,51,.18))}
+  /* 白黒コピー対策：部門名は濃紺ベタに白抜きで組む */
+  .catCard .cap{background:var(--line);color:var(--card);font-weight:800;font-size:14px;
+    text-align:center;padding:6px 6px;letter-spacing:.02em}
+  .catCard .meta{font-size:11px;font-weight:800;color:var(--ink-soft);text-align:center;
+    margin-top:7px;line-height:1.5}
+  .catCard .meta b{font-family:var(--num);font-size:15px;color:var(--ink);letter-spacing:-.02em}
+  .catCard.done::after{
+    content:'済';position:absolute;top:24px;right:8px;background:var(--melon);
+    border:2.5px solid var(--line);border-radius:6px;font-size:11px;font-weight:800;
+    padding:1px 6px;transform:rotate(7deg);
+  }
+
+  /* ---- arena（2択の対戦） ---- */
+  .arena{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;margin-top:14px}
+  .vs{
+    font-family:var(--num);font-size:clamp(13px,3.6vw,17px);letter-spacing:-.03em;
+    background:var(--line);color:var(--card);border:2.5px solid var(--line);
+    width:2.5em;height:2.5em;border-radius:50%;display:grid;place-content:center;
+    transform:rotate(-8deg);flex:0 0 auto;
+  }
+  .rnd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .rnd .tag{
+    font-family:var(--gothic);font-weight:800;font-size:11px;letter-spacing:.08em;
+    color:var(--on-accent,#fff);background:var(--accent);border:2.5px solid var(--line);
+    border-radius:999px;padding:4px 11px;
+  }
+  .rnd .sub{font-size:11px;font-weight:800;color:var(--ink-soft)}
+
+  /* ---- podium（あなたが決めた1位・2位） ---- */
+  .podium{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .po{border:3px solid var(--line);border-radius:14px;padding:9px 10px 11px;background:var(--card);
+    box-shadow:4px 4px 0 var(--line);text-align:center}
+  .po .pl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;margin-bottom:5px}
+  .po .pe{font-size:30px;line-height:1;filter:drop-shadow(2px 3px 0 rgba(25,24,51,.18))}
+  .po b{display:block;font-size:12.5px;font-weight:800;margin-top:5px;line-height:1.35}
+  .po.first{background:var(--line);color:var(--card)}
+  .po.first .pl{color:var(--yellow)}
+  .po .pt{display:block;font-family:var(--num);font-size:13px;margin-top:4px;letter-spacing:-.02em}
+  .po.first .pt{color:var(--yellow)}
+  .po.second .pl{color:var(--ink-soft)}
+  .po.second .pt{color:var(--ink-soft)}
+
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .cta{
+    background:var(--accent);color:var(--on-accent,#fff);border:3px solid var(--line);border-radius:999px;
+    padding:10px 18px;font-weight:800;font-size:13.5px;box-shadow:4px 4px 0 var(--line);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+  .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
 </style>
 
 <div class="hd">
   <div>
     <div class="logo">オヤツ<em>総選挙</em></div>
-    <p class="tagline">4つの中から、好きなものを1タップ。<br>あなたの1票がそのままランキングを動かします。</p>
+    <p class="tagline">2つのうち、好きなほうを1タップ。<br>勝ち抜き戦で決めたあなたの1位が、ランキングを動かします。</p>
   </div>
-  <div class="stamp">みんなの<b id="grandTotal">0</b>票</div>
+  <div class="stamp">みんなで<b id="grandTotal">0</b>回</div>
 </div>
 
-<div class="bar">
-  <div class="seg cat" role="group" aria-label="部門">
-    <button id="tabSnack" aria-pressed="true">🍪 おかし</button>
-    <button id="tabDrink" aria-pressed="false">🥤 ドリンク</button>
-    <button id="tabNoodle" aria-pressed="false">🍜 カップ麺</button>
-  </div>
-  <div class="seg" role="group" aria-label="画面">
-    <button id="tabVote" aria-pressed="true">投票する</button>
-    <button id="tabRank" aria-pressed="false">ランキング</button>
-  </div>
+<div class="bar" id="navBar" hidden>
+  <button class="ghost" id="btnHome">← 部門をえらぶ</button>
 </div>
 
 <div class="clock" id="clock" hidden>
@@ -237,50 +294,72 @@
   <span class="sr" id="clockSr" role="status" aria-live="polite"></span>
 </div>
 
-<!-- ============ 投票 ============ -->
-<section id="viewVote" class="stage">
-  <div id="duelWrap">
-    <div class="qline">いちばん好きなのは？<span id="duelNo">1問目</span></div>
-    <div class="grid" id="grid"></div>
-    <div class="skip">
-      <button class="ghost" id="btnSkip">どれも微妙 → 次へ</button>
-      <div class="gauge">
-        <div class="t"><div class="f" id="gaugeFill"></div></div>
-        <p id="gaugeTxt">あと5問こたえると開票アニメが走ります</p>
-      </div>
-    </div>
-  </div>
-  <div class="panel" id="notReady" hidden>
-    <b>この部門は準備中</b>
-    <p>ラインナップが入り次第、投票できるようになります。</p>
-    <button class="ghost" id="btnBackSnack">おかし部門にもどる</button>
-  </div>
+<!-- ============ ホーム（部門えらび） ============ -->
+<section id="viewHome" class="stage">
+  <div class="qline" id="homeLead">どの部門にエントリーする？</div>
+  <div class="cats" id="cats"></div>
   <div class="panel" id="closedPanel" hidden>
     <b id="closedTitle">いまは受付時間外</b>
     <p id="closedText">受付時間になると投票できます。結果はいつでも見られます。</p>
-    <button class="ghost" id="btnSeeRank">結果を見る</button>
+  </div>
+</section>
+
+<!-- ============ 対戦 ============ -->
+<section id="viewDuel" class="stage" hidden>
+  <div class="qline">どっちが好き？</div>
+  <div class="rnd">
+    <span class="tag" id="roundName">1回戦</span>
+    <span class="sub" id="roundSub"></span>
+  </div>
+  <div class="arena" id="arena"></div>
+  <div class="skip">
+    <button class="ghost" id="btnRandom">決められない → おまかせ</button>
+    <button class="ghost" id="btnQuit">やめる</button>
+    <div class="gauge">
+      <div class="t"><div class="f" id="gaugeFill"></div></div>
+      <p id="gaugeTxt"></p>
+    </div>
   </div>
 </section>
 
 <!-- ============ ランキング ============ -->
 <section id="viewRank" hidden>
+  <div class="podium" id="podium" hidden>
+    <div class="po first">
+      <span class="pl">あなたが決めた1位</span>
+      <div class="pe" id="poFirstE">🏆</div>
+      <b id="poFirstN">—</b>
+      <span class="pt" id="poFirstP">+5pt</span>
+    </div>
+    <div class="po second">
+      <span class="pl">2位</span>
+      <div class="pe" id="poSecondE">🥈</div>
+      <b id="poSecondN">—</b>
+      <span class="pt" id="poSecondP">+3pt</span>
+    </div>
+  </div>
   <div class="kpi">
-    <div><b id="kTotal">0</b><span>この部門の総投票数</span></div>
-    <div><b id="kMine">0</b><span>あなたが入れた票</span></div>
+    <div><b id="kTotal">0</b><span>この部門の開催数</span></div>
+    <div><b id="kMine">0</b><span>あなたの参加回数</span></div>
     <div><b id="kOshi">—</b><span>あなたの推しの全体順位</span></div>
   </div>
   <div class="rows" id="rows"></div>
+  <div class="actions">
+    <button class="cta" id="btnAgain">もう一度この部門をやる</button>
+    <button class="ghost" id="btnOther">ほかの部門をやる</button>
+  </div>
   <div class="panel" id="rankEmpty" hidden>
-    <b>まだ0票です</b>
-    <p>最初の1票が、そのまま暫定1位になります。</p>
+    <b>まだ0回です</b>
+    <p>最初の1回が、そのまま暫定ランキングになります。</p>
     <button class="ghost" id="btnGoVote">投票をはじめる</button>
   </div>
 </section>
 
 <p class="foot">
   <span class="mode" id="modeBadge">接続中…</span>
-  票は参加者全員で共有されます（誰が入れたかは記録しません）。<br>
-  <button id="btnReset">自分の投票記録だけをリセット</button>
+  ポイントは参加者全員で共有されます（誰が入れたかは記録しません）。<br>
+  1回の勝ち抜き戦で、優勝5pt・準優勝3pt・ベスト4に2pt・ベスト8に1pt が入ります。<br>
+  <button id="btnReset">自分の記録だけをリセット</button>
 </p>
 
 <div class="toast" id="toast"></div>
@@ -295,49 +374,82 @@
   /* ============================================================
      ラインナップ
      ジャンル単位。ここに1行足すだけで部門に商品が増えます。
-     idを追加・変更したら netlify/functions/tally.mjs の ITEM_IDS も同じIDに揃えてください。
+     idを追加・変更したら netlify/functions/tally.mjs の CATS も同じIDに揃えてください。
+     （tools/check-ids.mjs で2ファイルの照合ができます）
+     nm=表示名 / e=絵文字 / b=帯の色
      ============================================================ */
   const ITEMS = {
     snack:[
-      {id:'s_snack',  n:'スナック菓子（塩系）',   e:'🥔', b:'#FFD400'},
-      {id:'s_choco',  n:'チョコレート菓子',       e:'🍫', b:'#8B5A2B'},
-      {id:'s_gummy',  n:'グミ・キャンディ',       e:'🍬', b:'#FF2E63'},
-      {id:'s_cookie', n:'クッキー・ビスケット',   e:'🍪', b:'#E8A33D'},
-      {id:'s_senbei', n:'せんべい・あられ',       e:'🍘', b:'#C98B4B'},
-      {id:'s_ice',    n:'アイス・氷菓',           e:'🍦', b:'#8FE3F0'},
-      {id:'s_cake',   n:'ケーキ・洋生菓子',       e:'🍰', b:'#FF7AA8'},
-      {id:'s_pudding',n:'プリン・ゼリー',         e:'🍮', b:'#FFC94D'},
-      {id:'s_wagashi',n:'和菓子（だんご・まんじゅう）', e:'🍡', b:'#F7A8C4'},
-      {id:'s_bread',  n:'菓子パン・ドーナツ',     e:'🍩', b:'#E9B872'}
+      {id:'s_snack',  nm:'スナック菓子（塩系）',   e:'🥔', b:'#FFD400'},
+      {id:'s_choco',  nm:'チョコレート菓子',       e:'🍫', b:'#8B5A2B'},
+      {id:'s_gummy',  nm:'グミ・キャンディ',       e:'🍬', b:'#FF2E63'},
+      {id:'s_cookie', nm:'クッキー・ビスケット',   e:'🍪', b:'#E8A33D'},
+      {id:'s_senbei', nm:'せんべい・あられ',       e:'🍘', b:'#C98B4B'},
+      {id:'s_cake',   nm:'ケーキ・洋生菓子',       e:'🍰', b:'#FF7AA8'},
+      {id:'s_pudding',nm:'プリン・ゼリー',         e:'🍮', b:'#FFC94D'},
+      {id:'s_wagashi',nm:'和菓子（だんご・まんじゅう）', e:'🍡', b:'#F7A8C4'}
     ],
     drink:[
-      {id:'d_soda',   n:'炭酸ジュース',           e:'🥤', b:'#7BD948'},
-      {id:'d_tea',    n:'お茶（緑茶・麦茶）',     e:'🍵', b:'#93C572'},
-      {id:'d_coffee', n:'コーヒー・カフェラテ',   e:'☕️', b:'#B98455'},
-      {id:'d_milktea',n:'ミルクティー・タピオカ', e:'🧋', b:'#C39A6B'},
-      {id:'d_juice',  n:'フルーツジュース',       e:'🍊', b:'#FF9E2C'},
-      {id:'d_lactic', n:'乳酸菌・ヨーグルト飲料', e:'🥛', b:'#F3F0E4'},
-      {id:'d_energy', n:'エナジードリンク',       e:'⚡️', b:'#00C3D6'},
-      {id:'d_sports', n:'スポーツドリンク',       e:'💧', b:'#8FE3F0'},
-      {id:'d_water',  n:'水・炭酸水',             e:'💦', b:'#CFE8F5'},
-      {id:'d_cocoa',  n:'ココア・甘いホット',     e:'🫖', b:'#A9714B'}
+      {id:'d_soda',   nm:'炭酸ジュース',           e:'🥤', b:'#7BD948'},
+      {id:'d_tea',    nm:'お茶（緑茶・麦茶）',     e:'🍵', b:'#93C572'},
+      {id:'d_coffee', nm:'コーヒー・カフェラテ',   e:'☕️', b:'#B98455'},
+      {id:'d_juice',  nm:'フルーツジュース',       e:'🍊', b:'#FF9E2C'},
+      {id:'d_lactic', nm:'乳酸菌・ヨーグルト飲料', e:'🥛', b:'#F3F0E4'},
+      {id:'d_energy', nm:'エナジードリンク',       e:'⚡️', b:'#00C3D6'},
+      {id:'d_sports', nm:'スポーツドリンク',       e:'💧', b:'#8FE3F0'},
+      {id:'d_water',  nm:'水・炭酸水',             e:'💦', b:'#CFE8F5'}
     ],
-    // ---- カップ麺部門 ----
     noodle:[
-      {id:'n_yakisoba', n:'焼きそば',           e:'🍝', b:'#C2622F'},
-      {id:'n_shoyu',    n:'醤油ラーメン',       e:'🍜', b:'#A9691F'},
-      {id:'n_miso',     n:'味噌ラーメン',       e:'🍲', b:'#C98A2E'},
-      {id:'n_tonkotsu', n:'博多豚骨ラーメン',   e:'🍥', b:'#F0E4D2'},
-      {id:'n_shio',     n:'塩ラーメン',         e:'🧂', b:'#D9E8F2'},
-      {id:'n_udon',     n:'うどん',             e:'🥣', b:'#EDE3CE'},
-      {id:'n_soba',     n:'そば',               e:'🥢', b:'#8A7A5C'},
-      {id:'n_spicy',    n:'辛いラーメン',       e:'🌶️', b:'#E23A2E'},
-      {id:'n_curry',    n:'カレー南蛮うどん',   e:'🍛', b:'#E9962A'}
+      {id:'n_yakisoba', nm:'焼きそば',           e:'🍝', b:'#C2622F'},
+      {id:'n_shoyu',    nm:'醤油ラーメン',       e:'🍜', b:'#A9691F'},
+      {id:'n_miso',     nm:'味噌ラーメン',       e:'🍲', b:'#C98A2E'},
+      {id:'n_tonkotsu', nm:'博多豚骨ラーメン',   e:'🍥', b:'#F0E4D2'},
+      {id:'n_shio',     nm:'塩ラーメン',         e:'🧂', b:'#D9E8F2'},
+      {id:'n_udonsoba', nm:'うどん・そば',       e:'🥣', b:'#BFA97C'},
+      {id:'n_spicy',    nm:'辛いラーメン',       e:'🌶️', b:'#E23A2E'},
+      {id:'n_curry',    nm:'カレー南蛮うどん',   e:'🍛', b:'#E9962A'}
+    ],
+    // ---- アイス部門（旧 s_ice「アイス・氷菓」はこの部門に格上げして分割した） ----
+    //      カップアイスは旧「バニラカップ」と「クッキー＆クリーム」を統合したもの
+    ice:[
+      {id:'i_cup',         nm:'カップアイス',           e:'🍨', b:'#FFDE7A'},
+      {id:'i_chocobar',    nm:'チョコがけバー',         e:'🍫', b:'#8B5A2B'},
+      {id:'i_monaka',      nm:'モナカ',                 e:'🥮', b:'#E8C98A'},
+      {id:'i_soda',        nm:'ソーダ味の棒アイス',     e:'🧊', b:'#8FE3F0'},
+      {id:'i_kakigori',    nm:'かき氷カップ',           e:'🍧', b:'#CFE8F5'},
+      {id:'i_tube',        nm:'凍らせるチューブアイス', e:'🧃', b:'#7BD948'},
+      {id:'i_azuki',       nm:'あずき・和風アイス',     e:'🍡', b:'#B34A6B'},
+      {id:'i_soft',        nm:'ソフトクリーム系コーン', e:'🍦', b:'#F5D89A'}
     ]
   };
-  const CAT_LABEL = {snack:'おかし', drink:'ドリンク', noodle:'カップ麺'};
+
+  /* 部門の見た目。--on-accent は accent の上に乗る文字色（アイスは黄色地なので濃紺にする） */
+  const CAT = {
+    snack: {label:'おかし',   e:'🍪', accent:'var(--pink)',   on:'#fff',    band:'#FF2E63'},
+    drink: {label:'ドリンク', e:'🥤', accent:'var(--soda)',   on:'#fff',    band:'#00C3D6'},
+    noodle:{label:'カップ麺', e:'🍜', accent:'var(--noodle)', on:'#fff',    band:'#E2562A'},
+    ice:   {label:'アイス',   e:'🍨', accent:'var(--yellow)', on:'#191833', band:'#FFD400'}
+  };
+  const CAT_KEYS = Object.keys(CAT);
   const ALL = {};
-  Object.keys(ITEMS).forEach(k=>ITEMS[k].forEach(it=>{it.cat=k;ALL[it.id]=it;}));
+  CAT_KEYS.forEach(k=>(ITEMS[k]||[]).forEach(it=>{it.cat=k;ALL[it.id]=it;}));
+
+  /* ============================================================
+     得点
+     「勝った回数」ではなく「どこまで勝ち残ったか」で配る。
+     品数が2の冪でない部門ではシード（不戦勝）が出るので、勝利数で数えると
+     ブラケットの引きで取れる上限が変わってしまう。サーバ側と同じ式。
+     ============================================================ */
+  const stagePoint = a => a===1 ? 5 : a===2 ? 3 : a<=4 ? 2 : a<=8 ? 1 : 0;
+  const PT_LABEL = {5:'優勝', 3:'準優勝', 2:'ベスト4', 1:'ベスト8'};
+
+  function pointsOf(rounds){
+    const lastAlive = {};
+    rounds.forEach(r=>r.forEach(id=>{ lastAlive[id] = r.length; }));
+    const pts = {};
+    for(const id in lastAlive) pts[id] = stagePoint(lastAlive[id]);
+    return pts;
+  }
 
   /* ============================================================
      集計の入口
@@ -345,7 +457,7 @@
      APIに届かない環境ではローカル集計に自動で切り替わり、UIはそのまま動きます。
      ============================================================ */
   const API = '/api/tally';
-  const LKEY = 'oyatsu:tally:v2', MKEY = 'oyatsu:me:v1';
+  const LKEY = 'oyatsu:tally:v3', MKEY = 'oyatsu:me:v2';
   let mode = 'api';                 // 'api' | 'local'
   const memo = {};
   const hasLocalStore = !!(window.storage && window.storage.get);
@@ -401,245 +513,366 @@
     return {};
   }
 
-  /** 'ok' | 'closed' | 'rate' */
-  async function sendVote(win, pool){
+  /** トーナメント開始。トークン文字列 / 'closed' / 'local' を返す */
+  async function apiStart(c){
     if(mode==='api'){
       try{
         const r = await fetch(API, {
-          method:'POST',
-          headers:{'content-type':'application/json'},
-          body: JSON.stringify({win, pool})
+          method:'POST', headers:{'content-type':'application/json'},
+          body: JSON.stringify({action:'start', cat:c})
         });
         if(r.status===403){
           const d = await r.json().catch(()=>({}));
-          setSchedule(d.schedule);
-          return 'closed';
+          setSchedule(d.schedule); return 'closed';
         }
-        if(r.status===429){ toast('投票が速すぎます。少し待ってね'); return 'rate'; }
+        if(r.status===429){ toast('アクセスが混みあっています。少し待ってね'); return 'closed'; }
+        if(!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        return d.token || 'local';
+      }catch(e){
+        mode='local'; badge('ローカル集計');
+      }
+    }
+    return 'local';
+  }
+
+  /** 結果の送信。'ok' / 'expired' を返す */
+  async function apiSubmit(tk, c, rounds){
+    if(mode==='api' && tk && tk!=='local'){
+      try{
+        const r = await fetch(API, {
+          method:'POST', headers:{'content-type':'application/json'},
+          body: JSON.stringify({action:'submit', token:tk, cat:c, rounds})
+        });
+        if(r.status===403){
+          const d = await r.json().catch(()=>({}));
+          if(d.schedule) setSchedule(d.schedule);
+          return 'expired';
+        }
         if(!r.ok) throw new Error(r.status);
         return 'ok';
       }catch(e){
         mode='local'; badge('ローカル集計');
       }
     }
-    queueLocal(win, pool);
+    await localSubmit(pointsOf(rounds), ITEMS[c].map(it=>it.id), rounds[rounds.length-1][0]);
     return 'ok';
   }
 
-  /* ローカル集計モードの差分書き込み（0.9秒まとめて read-modify-write） */
-  let pending = {}, flushTimer = null;
-  function queueLocal(win, pool){
-    pool.forEach(id=>{
-      pending[id] = pending[id] || {v:0,m:0};
-      pending[id].m++;
-      if(id===win) pending[id].v++;
-    });
-    clearTimeout(flushTimer); flushTimer = setTimeout(flushLocal, 900);
-  }
-  async function flushLocal(){
-    const delta = pending; pending = {};
-    if(!Object.keys(delta).length) return;
+  /** ローカル集計モードの書き込み。1トーナメントにつき1回だけ */
+  async function localSubmit(pts, catIds, champ){
     const raw = await localGet(LKEY, true);
     let base = {};
     if(raw){ try{ base = JSON.parse(raw.value)||{}; }catch(e){} }
-    for(const id in delta){
-      base[id] = base[id] || {v:0,m:0};
-      base[id].v += delta[id].v; base[id].m += delta[id].m;
-    }
-    const ok = await localSet(LKEY, JSON.stringify(base), true);
-    if(ok){ tally = base; paint(); }
+    catIds.forEach(id=>{
+      base[id] = base[id] || {p:0,n:0,c:0};
+      base[id].p += pts[id]||0;
+      base[id].n += 1;
+      if(id===champ) base[id].c += 1;
+    });
+    await localSet(LKEY, JSON.stringify(base), true);
   }
 
   /* ---------------- state ---------------- */
   let tally = {};
-  let me = {c:{}, t:0};
-  let cat='snack', view='vote';
-  let duel=null, round=0, sessionVotes=0, locked=false;
-  let lastOrder={snack:[],drink:[],noodle:[]}, revealed={snack:false,drink:false,noodle:false};
-  const GOAL = 5;        // この回数を投票するたびに開票アニメへ
-  const CHOICES = 4;     // 1問あたりの選択肢の数（2〜6。サーバ側の上限も6）
-  const st = id => tally[id] || {v:0,m:0};
+  let me = {c:{}, t:0, n:{}};       // c=優勝させた回数 / t=総参加回数 / n=部門ごとの参加回数
+  let cat='snack', view='home';
+  let bracket=null, token=null, locked=false;
+  let lastResult=null;              // 直前に完走したトーナメントの結果（表彰台の表示に使う）
+  let lastOrder={}, revealed={};
+  CAT_KEYS.forEach(k=>{ lastOrder[k]=[]; revealed[k]=false; });
+  const st = id => tally[id] || {p:0,n:0,c:0};
+  /** その部門の開催数。全品の n は本来そろうので最大値を採る */
+  const heldIn = c => (ITEMS[c]||[]).reduce((m,it)=>Math.max(m, st(it.id).n), 0);
+
+  function badge(t){ $('#modeBadge').textContent = t; }
 
   /* ---------------- boot ---------------- */
   (async function boot(){
     const m = await localGet(MKEY, false);
     if(m){ try{ me = JSON.parse(m.value)||me; }catch(e){} }
-    if(!me.c) me = {c:{},t:0};
+    if(!me.c) me.c = {}; if(!me.n) me.n = {}; if(typeof me.t!=='number') me.t = 0;
     tally = await fetchTally();
-    Object.keys(ITEMS).forEach(c=> lastOrder[c]=order(c));
-    nextDuel(); paint();
+    CAT_KEYS.forEach(c=> lastOrder[c]=order(c));
+    go('home'); paint();
     setInterval(()=>{
       if(document.visibilityState!=='visible') return;
-      if(locked) return;
-      fetchTally().then(t=>{ tally=t; paint(); if(view==='vote') renderDuel(); });
+      if(view==='duel' || locked) return;   // 対戦中に順位が動くと集中を切るので更新しない
+      fetchTally().then(t=>{ tally=t; paint(); });
     }, 15000);
   })();
 
   function saveMe(){ localSet(MKEY, JSON.stringify(me), false); }
 
-  /* ---------------- duel ---------------- */
-  function ready(){ return (ITEMS[cat]||[]).length >= 2; }
-
-  /** 投票画面の3状態（対戦 / 部門準備中 / 受付時間外）の出し分け */
-  function panels(){
-    const votable = sched.open && ready();
-    $('#duelWrap').hidden  = !votable;
-    $('#notReady').hidden  = !(sched.open && !ready());
-    $('#closedPanel').hidden = sched.open;
-    $('#tabVote').hidden = !sched.open;
-    if(!sched.open && view==='vote') go('rank');
-  }
-
-  function applyPhase(){
-    const ended = sched.phase==='ended';
-    $('#closedTitle').textContent = ended ? '投票は終了しました'
-      : sched.phase==='before' ? 'まだ投票開始前です' : 'いまは受付時間外';
-    $('#closedText').textContent = ended
-      ? 'ここからは結果だけ見られます。'
-      : sched.opensAt
-        ? stamp(sched.opensAt)+'から投票できます。結果はいつでも見られます。'
-        : '受付時間になると投票できます。';
-    panels();
-  }
-
-  function nextDuel(){
-    panels();
-    if(!ready() || !sched.open){ duel=null; return; }
-    const n = Math.min(CHOICES, ITEMS[cat].length);
-    // 選択肢に出た回数が少ない品を優先して母集団を作り、そこから抽選する。
-    // これで全品の登場回数が揃い、少ない投票数でも順位が偏りにくい。
-    const pool = ITEMS[cat].slice()
-      .sort((a,b)=> (st(a.id).m - st(b.id).m) || (Math.random()-.5))
-      .slice(0, Math.min(n+3, ITEMS[cat].length));
-    const pick = [];
-    while(pick.length < n && pool.length){
-      pick.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
-    }
-    duel = shuffle(pick);   // 位置バイアス対策：並び順は毎回ランダム
-    round++;
-    renderDuel();
-  }
+  /* ---------------- ブラケット ---------------- */
   function shuffle(a){
     for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
     return a;
   }
+  /** n品のトーナメントで1回戦を終えたときの残り人数（＝最大の2の冪。ちょうど2の冪ならn/2） */
+  function firstRoundSize(n){ let p=1; while(p*2<=n) p*=2; return p===n ? n/2 : p; }
+
+  /** 全品でフル開催。品数が2の冪でないぶんは1回戦で消化し、あとはシードにする */
+  function newBracket(items){
+    const line = shuffle(items.slice());
+    const n = line.length;
+    const play = n - firstRoundSize(n);        // 1回戦の試合数
+    return {
+      rounds:[line.map(it=>it.id)],            // 送信用の履歴。rounds[k]=k回戦を勝ち上がった品
+      queue: line.slice(0, play*2),            // これから戦う列（先頭2件が今の対戦）
+      byes:  line.slice(play*2),               // 1回戦はシード
+      winners:[], alive:n, total:n-1, done:0,
+      champion:null, runnerUp:null
+    };
+  }
+  const roundName = b =>
+    b.alive===2 ? '決勝' : b.alive===4 ? '準決勝' : b.alive===8 ? '準々決勝' : '1回戦';
+
+  /** 勝者を確定して次の対戦へ進める。トーナメントが終わったら true */
+  function advance(b, winner, loser){
+    b.winners.push(winner);
+    b.queue = b.queue.slice(2);
+    b.done++;
+    if(b.queue.length >= 2) return false;      // 同じラウンドの次の試合へ
+    const next = b.winners.concat(b.byes);     // ラウンド終了
+    b.rounds.push(next.map(it=>it.id));
+    b.winners = []; b.byes = []; b.alive = next.length;
+    if(next.length === 1){
+      b.champion = next[0]; b.runnerUp = loser; b.queue = [];
+      return true;
+    }
+    b.queue = shuffle(next);                   // 位置バイアス対策：組み合わせも左右も毎回引き直す
+    return false;
+  }
+
+  /* ---------------- 画面：ホーム ---------------- */
+  function renderHome(){
+    const box = $('#cats'); box.innerHTML = '';
+    CAT_KEYS.forEach(c=>{
+      const meta = CAT[c], items = ITEMS[c]||[], held = heldIn(c);
+      const el = document.createElement('button');
+      el.className = 'catCard' + ((me.n[c]||0) > 0 ? ' done' : '');
+      el.style.setProperty('--b', meta.band);
+      el.setAttribute('aria-label', meta.label+'部門');
+      el.innerHTML =
+        '<div class="band"></div>'+
+        '<div class="art">'+meta.e+'</div>'+
+        '<div class="cap">'+meta.label+'部門</div>'+
+        '<div class="meta">'+
+          (items.length<2 ? '準備中'
+            : !sched.open ? '結果を見る'
+            : items.length+'品の勝ち抜き戦<br><b>'+held+'</b>回 開催')+
+        '</div>';
+      el.addEventListener('click', ()=>{
+        if(items.length<2){ toast(CAT[c].label+'部門は準備中です'); return; }
+        if(!sched.open) showRank(c, false);
+        else startCat(c);
+      });
+      box.appendChild(el);
+    });
+    $('#homeLead').textContent = sched.open ? 'どの部門にエントリーする？' : 'どの部門の結果を見る？';
+  }
+
+  function applyAccent(c){
+    APP.style.setProperty('--accent', CAT[c].accent);
+    APP.style.setProperty('--on-accent', CAT[c].on);
+  }
+
+  /* ---------------- 画面：対戦 ---------------- */
+  async function startCat(c){
+    if(locked) return;
+    locked = true;
+    cat = c; applyAccent(c);
+    const items = ITEMS[c]||[];
+    try{
+      const tk = await apiStart(c);
+      if(tk==='closed'){ go('home'); return; }
+      token = tk;
+      bracket = newBracket(items);
+      lastResult = null;
+      go('duel'); renderDuel();
+    } finally { locked = false; }
+  }
 
   function renderDuel(){
-    if(!duel) return;
-    const box = $('#grid');
-    box.innerHTML = '';
-    duel.forEach((it, idx)=>{
-      const s = st(it.id);
+    const b = bracket;
+    if(!b || b.queue.length < 2) return;
+    const pair = [b.queue[0], b.queue[1]];
+    const box = $('#arena'); box.innerHTML = '';
+    pair.forEach((it, idx)=>{
+      if(idx===1){
+        const vs = document.createElement('div');
+        vs.className = 'vs'; vs.textContent = 'VS'; vs.setAttribute('aria-hidden','true');
+        box.appendChild(vs);
+      }
       const el = document.createElement('button');
       el.className = 'pkg';
       el.style.setProperty('--b', it.b);
-      el.setAttribute('aria-label', it.n+'に投票する');
+      el.setAttribute('aria-label', it.nm+'を勝たせる');
       el.innerHTML =
         '<div class="band"></div>'+
         '<span class="kbd">'+(idx+1)+'</span>'+
         '<div class="art">'+it.e+'</div>'+
-        '<div class="nm">'+it.n+'</div>'+
-        '<div class="mt">これまで '+s.v+'票</div>'+
-        '<div class="code"></div><div class="got">+1</div>';
-      el.addEventListener('click', ()=>vote(idx));
+        '<div class="nm">'+it.nm+'</div>'+
+        '<div class="code"></div><div class="got">勝</div>';
+      el.addEventListener('click', ()=>choose(idx));
       box.appendChild(el);
     });
-    $('#duelNo').textContent = round+'問目';
-    locked=false;
-  }
-
-  async function vote(winIdx){
-    if(locked || !duel || !duel[winIdx] || !sched.open) return;
-    locked=true;
-    const win = duel[winIdx];
-    const poolIds = duel.map(it=>it.id);
-    const cards = [...$('#grid').children];
-    cards.forEach((el,i)=> el.classList.add(i===winIdx ? 'win' : 'lose'));
-
-    // 楽観更新：通信の完了を待たずに画面へ反映
-    // v=得票、m=選択肢に出た回数（選択率の分母）
-    poolIds.forEach(id=>{ tally[id] = {v:st(id).v + (id===win.id?1:0), m:st(id).m+1}; });
-    me.c[win.id] = (me.c[win.id]||0)+1; me.t++; saveMe();
-    sessionVotes++;
+    $('#roundName').textContent = roundName(b);
+    $('#roundSub').textContent = '全'+b.total+'試合中 '+(b.done+1)+'試合目';
     gauge();
-    const r = cards[winIdx].getBoundingClientRect(), a = APP.getBoundingClientRect();
-    burst((r.left + r.width/2 - a.left) / a.width, 14);
-    toast(win.n+'に1票 → いま暫定'+(order(cat).indexOf(win.id)+1)+'位');
-
-    const res = await sendVote(win.id, poolIds);
-
-    if(res==='closed'){
-      // 締切と同時に押された1票。サーバが受け取っていないので画面も戻す
-      poolIds.forEach(id=>{ tally[id] = {v:st(id).v - (id===win.id?1:0), m:st(id).m-1}; });
-      me.c[win.id] = Math.max(0,(me.c[win.id]||0)-1); me.t=Math.max(0,me.t-1); saveMe();
-      sessionVotes = Math.max(0, sessionVotes-1);
-      locked=false;
-      toast('締切になりました。最終結果です');
-      revealed[cat]=false; go('rank'); paint(); burst(.5, 70);
-      return;
-    }
-
-    setTimeout(()=>{
-      if(sessionVotes>0 && sessionVotes%GOAL===0){ revealed[cat]=false; go('rank'); }
-      else nextDuel();
-      paint();
-    }, 620);
+    locked = false;
   }
 
   function gauge(){
-    const r = (sessionVotes%GOAL)/GOAL || (sessionVotes? 1:0);
+    const b = bracket;
+    const r = b ? b.done/b.total : 0;
     $('#gaugeFill').style.width = (r*100)+'%';
-    const left = GOAL - (sessionVotes%GOAL);
-    $('#gaugeTxt').textContent = (sessionVotes && sessionVotes%GOAL===0)
-      ? '開票中！' : 'あと'+left+'問こたえると開票アニメが走ります';
+    $('#gaugeTxt').textContent = b
+      ? (b.total-b.done)+'試合であなたの1位が決まります'
+      : '';
   }
 
-  /* ---------------- ranking ---------------- */
+  async function choose(winIdx){
+    const b = bracket;
+    if(locked || !b || b.queue.length < 2) return;
+    locked = true;
+    const winner = b.queue[winIdx], loser = b.queue[1-winIdx];
+    const cards = [...$('#arena').children].filter(el=>el.classList.contains('pkg'));
+    cards.forEach((el,i)=> el.classList.add(i===winIdx ? 'win' : 'lose'));
+
+    const r = cards[winIdx].getBoundingClientRect(), a = APP.getBoundingClientRect();
+    burst((r.left + r.width/2 - a.left) / a.width, 12);
+
+    const finished = advance(b, winner, loser);
+    // 勝ち負けのアニメが終わってから次の対戦へ。
+    // 動きを減らす設定ではそのアニメ自体が再生されないので、待たずに詰める。
+    setTimeout(()=>{ finished ? finish() : renderDuel(); }, reduce ? 60 : 520);
+  }
+
+  /** 決勝が終わった。ここで初めてサーバに1トーナメントぶんを送る */
+  async function finish(){
+    const b = bracket, c = cat, tk = token;
+    const pts = pointsOf(b.rounds);
+    const champ = b.champion.id;
+
+    // 楽観更新：通信の完了を待たずに画面へ反映
+    applyPoints(pts, ITEMS[c].map(it=>it.id), champ, +1);
+    me.c[champ] = (me.c[champ]||0)+1;
+    me.t++; me.n[c] = (me.n[c]||0)+1; saveMe();
+    lastResult = {cat:c, champ:b.champion, runner:b.runnerUp};
+    bracket = null; token = null;
+    paintHeader();
+
+    revealed[c] = false;
+    showRank(c, true);
+    burst(.5, 90);
+
+    const res = await apiSubmit(tk, c, b.rounds);
+    if(res==='expired'){
+      // 締切から時間が経ちすぎてトークンが失効していた。画面の加算も巻き戻す
+      applyPoints(pts, ITEMS[c].map(it=>it.id), champ, -1);
+      me.c[champ] = Math.max(0,(me.c[champ]||0)-1);
+      me.t = Math.max(0, me.t-1); me.n[c] = Math.max(0,(me.n[c]||0)-1); saveMe();
+      lastResult = null;
+      toast('受付が終了していました。結果は反映されません');
+      showRank(c, false); paint();
+    }
+    locked = false;
+  }
+
+  function applyPoints(pts, catIds, champ, sign){
+    catIds.forEach(id=>{
+      const s = st(id);
+      tally[id] = {
+        p: Math.max(0, s.p + sign*(pts[id]||0)),
+        n: Math.max(0, s.n + sign),
+        c: Math.max(0, s.c + (id===champ ? sign : 0))
+      };
+    });
+  }
+
+  function quit(){
+    bracket = null; token = null; locked = false;
+    go('home'); toast('とちゅうでやめました。結果は送っていません');
+  }
+
+  /* ---------------- 画面：ランキング ---------------- */
   function order(c){
     return (ITEMS[c]||[]).slice().sort((x,y)=>{
       const a=st(x.id), b=st(y.id);
-      if(b.v!==a.v) return b.v-a.v;
-      const ra = a.m? a.v/a.m:0, rb = b.m? b.v/b.m:0;
-      if(rb!==ra) return rb-ra;
-      return x.n.localeCompare(y.n,'ja');
+      if(b.p!==a.p) return b.p-a.p;             // 累計pt
+      if(b.c!==a.c) return b.c-a.c;             // 同点なら優勝回数
+      return x.nm.localeCompare(y.nm,'ja');
     }).map(it=>it.id);
   }
 
+  function showRank(c, withPodium){
+    cat = c; applyAccent(c);
+    if(!withPodium) lastResult = null;
+    go('rank');
+  }
+
+  /** ヘッダーの通し開催数だけを描き直す。順位表の開票アニメを巻き戻さずに済む */
+  function paintHeader(){
+    let held = 0;
+    CAT_KEYS.forEach(c=>{ held += heldIn(c); });
+    $('#grandTotal').textContent = held;
+  }
+
   function paint(){
-    let grand=0; for(const id in tally){ if(ALL[id]) grand += tally[id].v; }
-    $('#grandTotal').textContent = grand;
+    paintHeader();
     if(view==='rank') renderRank();
-    gauge();
+    if(view==='home') renderHome();
+  }
+
+  function renderPodium(){
+    const box = $('#podium');
+    if(!lastResult || lastResult.cat!==cat){ box.hidden = true; return; }
+    box.hidden = false;
+    const f = lastResult.champ, s = lastResult.runner;
+    $('#poFirstE').textContent = f.e;
+    $('#poFirstN').textContent = f.nm;
+    $('#poFirstP').textContent = '+5pt';
+    if(s){
+      $('#poSecondE').textContent = s.e;
+      $('#poSecondN').textContent = s.nm;
+      $('#poSecondP').textContent = '+3pt';
+    }
   }
 
   function renderRank(){
+    renderPodium();
     const ord = order(cat);
     const prev = lastOrder[cat] || [];
-    const total = ord.reduce((s,id)=>s+st(id).v,0);
-    const mine = (ITEMS[cat]||[]).reduce((s,it)=>s+(me.c[it.id]||0),0);
-    $('#kTotal').textContent = total;
-    $('#kMine').textContent  = mine;
+    const held = heldIn(cat);
+    $('#kTotal').textContent = held;
+    $('#kMine').textContent  = me.n[cat] || 0;
 
     let oshi=null, best=0;
     (ITEMS[cat]||[]).forEach(it=>{ const n=me.c[it.id]||0; if(n>best){best=n;oshi=it;} });
     $('#kOshi').textContent = oshi ? (ord.indexOf(oshi.id)+1)+'位' : '—';
 
+    const total = ord.reduce((s,id)=>s+st(id).p, 0);
     const box = $('#rows'); box.innerHTML='';
     const emptyPanel = $('#rankEmpty');
+    const ready = (ITEMS[cat]||[]).length >= 2;
     emptyPanel.hidden = total>0;
+    $('#btnAgain').hidden = !(sched.open && ready);
     if(total===0){
-      emptyPanel.querySelector('b').textContent = ready()? 'まだ0票です' : CAT_LABEL[cat]+'部門は準備中';
-      emptyPanel.querySelector('p').textContent = ready()
-        ? '最初の1票が、そのまま暫定1位になります。'
+      emptyPanel.querySelector('b').textContent = ready ? 'まだ0回です' : CAT[cat].label+'部門は準備中';
+      emptyPanel.querySelector('p').textContent = ready
+        ? '最初の1回が、そのまま暫定ランキングになります。'
         : 'ラインナップが入り次第、ここに結果が出ます。';
+      $('#btnGoVote').hidden = !(sched.open && ready);
       return;
     }
 
-    const max = Math.max(1, st(ord[0]).v);
+    const max = Math.max(1, st(ord[0]).p);
     ord.forEach((id,i)=>{
       const it=ALL[id], s=st(id);
-      const pct = Math.round(s.v/max*100);
-      const rate = s.m? Math.round(s.v/s.m*100):0;
+      const pct = Math.round(s.p/max*100);
+      const avg = s.n ? (s.p/s.n).toFixed(1) : '0.0';
       const wasIdx = prev.indexOf(id);
       const diff = wasIdx>=0 ? wasIdx-i : 0;
       const mv = diff>0 ? '<span class="mv up">▲'+diff+'</span>'
@@ -649,7 +882,7 @@
       row.innerHTML =
         '<div class="rk">'+(i+1)+'</div>'+
         '<div class="lane">'+
-          '<div class="lbl">'+it.n+' <i>'+s.v+'票 · 選択率'+rate+'%</i>'+mv+'</div>'+
+          '<div class="lbl">'+it.nm+' <i>'+s.p+'pt · 平均'+avg+' · 優勝'+s.c+'回</i>'+mv+'</div>'+
           '<div class="track">'+
             '<div class="fill" style="--b:'+it.b+'"></div>'+
             '<span class="chip">'+it.e+'</span>'+
@@ -671,29 +904,32 @@
     lastOrder[cat]=ord;
   }
 
-  /* ---------------- views ---------------- */
+  /* ---------------- 画面の出し分け ---------------- */
   function go(v){
-    if(v==='vote' && !sched.open) v='rank';
+    if(v==='duel' && !bracket) v='home';
     view=v;
-    $('#viewVote').hidden = v!=='vote';
+    $('#viewHome').hidden = v!=='home';
+    $('#viewDuel').hidden = v!=='duel';
     $('#viewRank').hidden = v!=='rank';
-    $('#tabVote').setAttribute('aria-pressed', v==='vote');
-    $('#tabRank').setAttribute('aria-pressed', v==='rank');
+    $('#navBar').hidden   = v==='home';
+    if(v==='home') renderHome();
     if(v==='rank') renderRank();
   }
-  function setCat(c){
-    cat=c;
-    APP.style.setProperty('--accent', c==='snack'?'var(--pink)':c==='drink'?'var(--soda)':'var(--noodle)');
-    $('#tabSnack').setAttribute('aria-pressed', c==='snack');
-    $('#tabDrink').setAttribute('aria-pressed', c==='drink');
-    $('#tabNoodle').setAttribute('aria-pressed', c==='noodle');
-    round=0; nextDuel();
-    if(view==='rank') renderRank(); else paint();
+
+  /** 受付時間の状態が変わったときの文言と画面 */
+  function applyPhase(){
+    const ended = sched.phase==='ended';
+    $('#closedTitle').textContent = ended ? '投票は終了しました'
+      : sched.phase==='before' ? 'まだ投票開始前です' : 'いまは受付時間外';
+    $('#closedText').textContent = ended
+      ? 'ここからは結果だけ見られます。部門を選ぶと最終結果が出ます。'
+      : sched.opensAt
+        ? stamp(sched.opensAt)+'から投票できます。結果はいつでも見られます。'
+        : '受付時間になると投票できます。';
+    $('#closedPanel').hidden = sched.open;
+    if(view==='home') renderHome();
+    if(view==='rank') $('#btnAgain').hidden = !sched.open;
   }
-
-  /* ---------------- fx ---------------- */
-  function badge(t){ $('#modeBadge').textContent = t; }
-
   /* ---------------- 受付時間の表示 ---------------- */
   const JP = {timeZone:'Asia/Tokyo'};
   function stamp(iso){
@@ -798,10 +1034,16 @@
       tally = await fetchTally();
       paint();
       if(wasOpen && !sched.open){
-        revealed[cat]=false; go('rank');
-        toast('投票締切！最終結果です'); burst(.5, 90);
+        // 対戦中の人はトークンの有効期限内なら最後まで送信できる。
+        // 画面を横取りせず、告知だけにとどめる。
+        if(view==='duel' && token){
+          toast('締切になりました。この対戦は最後まで送信できます');
+        } else {
+          go('home'); toast('投票締切！最終結果です'); burst(.5, 90);
+        }
       } else if(!wasOpen && sched.open){
-        toast('投票の受付がはじまりました'); nextDuel();
+        toast('投票の受付がはじまりました');
+        if(view!=='duel') go('home');
       }
     } finally {
       setTimeout(()=>{ boundaryBusy=false; }, 3000);
@@ -845,21 +1087,21 @@
 
   /* ---------------- events ---------------- */
   document.addEventListener('keydown', e=>{
-    if(view!=='vote' || !duel) return;
+    if(view!=='duel' || !bracket) return;
     const n = Number(e.key);
-    if(n>=1 && n<=duel.length) vote(n-1);
+    if(n===1 || n===2) choose(n-1);
   });
-  $('#btnSkip').addEventListener('click', ()=>{ if(!locked) nextDuel(); });
-  $('#tabVote').addEventListener('click', ()=>go('vote'));
-  $('#tabRank').addEventListener('click', ()=>{ revealed[cat]=false; go('rank'); });
-  $('#tabSnack').addEventListener('click', ()=>setCat('snack'));
-  $('#tabDrink').addEventListener('click', ()=>setCat('drink'));
-  $('#tabNoodle').addEventListener('click', ()=>setCat('noodle'));
-  $('#btnBackSnack').addEventListener('click', ()=>setCat('snack'));
-  $('#btnSeeRank').addEventListener('click', ()=>{ revealed[cat]=false; go('rank'); });
-  $('#btnGoVote').addEventListener('click', ()=>go('vote'));
+  $('#btnHome').addEventListener('click', ()=>{
+    if(view==='duel' && bracket) quit(); else go('home');
+  });
+  // 「どっちも微妙」で離脱されるより、コイントスで先へ進めたほうが完走率が上がる
+  $('#btnRandom').addEventListener('click', ()=>choose(Math.random()<.5 ? 0 : 1));
+  $('#btnQuit').addEventListener('click', quit);
+  $('#btnAgain').addEventListener('click', ()=>startCat(cat));
+  $('#btnOther').addEventListener('click', ()=>go('home'));
+  $('#btnGoVote').addEventListener('click', ()=>startCat(cat));
   $('#btnReset').addEventListener('click', ()=>{
-    me={c:{},t:0}; sessionVotes=0; saveMe(); toast('自分の記録をリセットしました'); paint();
+    me={c:{},t:0,n:{}}; saveMe(); toast('自分の記録をリセットしました'); paint();
   });
 
 })();
